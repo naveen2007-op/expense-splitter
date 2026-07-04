@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <div class="margin-rule"></div>
+
+    <header>
+        <h1>The Ledger</h1>
+        <p class="subtitle">who paid, who owes, settled the fair way</p>
+    </header>
+
+    <div class="grid">
+        <!-- People -->
+        <section class="card">
+            <h2><span class="tab-number">01</span> Who's in</h2>
+            <form id="personForm" class="inline-form">
+                <input type="text" id="personName" placeholder="Add a name" required>
+                <button type="submit">Add</button>
+            </form>
+            <ul id="peopleList" class="list"></ul>
+        </section>
+
+        <!-- Add Expense -->
+        <section class="card">
+            <h2><span class="tab-number">02</span> Log a spend</h2>
+            <form id="expenseForm">
+                <input type="text" id="description" placeholder="What was it for?" required>
+                <input type="number" id="amount" placeholder="Amount" step="0.01" min="0" required>
+
+                <label>Who paid</label>
+                <select id="paidBy" required></select>
+
+                <label>Split between</label>
+                <div id="splitAmong" class="checkbox-group"></div>
+
+                <button type="submit">Add to ledger</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Balances -->
+    <section class="card">
+        <h2><span class="tab-number">03</span> Running total</h2>
+        <ul id="balancesList" class="list"></ul>
+    </section>
+
+    <!-- Settle Up -->
+    <section class="card card--settle">
+        <h2><span class="tab-number">04</span> Squaring up</h2>
+        <p class="hint">Fewest payments needed to zero everyone out</p>
+        <ul id="settleList" class="list"></ul>
+    </section>
+
+    <!-- Expense History -->
+    <section class="card">
+        <h2><span class="tab-number">05</span> Full history</h2>
+        <ul id="expensesList" class="list"></ul>
+    </section>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
